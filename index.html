@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- TODO: 本公開時に noindex を外す（仮サイト期間中は検索エンジンに登録させない） -->
+  <meta name="robots" content="noindex">
+  <title>AI経営協議会（仮称）｜中小企業の経営支援 × AI</title>
+  <meta name="description" content="AI経営協議会（仮称）は、中小企業の経営者が現場でのAI活用を学び、実践事例と課題を持ち寄る場として、一般社団法人の設立を準備しています。講演・勉強会・調査・AIエージェント検定（仮称）を予定しています。">
+  <meta name="theme-color" content="#113c32">
+  <!-- OGP -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="AI経営協議会（仮称）">
+  <meta property="og:title" content="AI経営協議会（仮称）｜中小企業の経営支援 × AI">
+  <meta property="og:description" content="中小企業の経営者が現場でのAI活用を学び、実践事例と課題を持ち寄る場。一般社団法人として設立準備中です。">
+  <!-- TODO: ドメイン確定後に og:url を本番URLに差し替え -->
+  <meta property="og:url" content="https://example.com/">
+  <!-- TODO: OGP画像（1200×630）を用意したら og:image と twitter:image を追加 -->
+  <meta name="twitter:card" content="summary">
+  <!-- TODO: ドメイン確定後に canonical を追加 -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23113c32'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23d9ebdf' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23f3c77a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <!-- 0. ヘッダー -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top" aria-label="AI経営協議会（仮称） トップへ">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="7" fill="#205346"/>
+          <circle cx="16" cy="16" r="7" fill="none" stroke="#d9ebdf" stroke-width="3"/>
+          <circle cx="16" cy="16" r="2.5" fill="#f3c77a"/>
+        </svg>
+        <span>AI経営協議会<small>（仮称）</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="global-nav" aria-label="メニューを開く">
+        <span class="menu-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav class="global-nav" id="global-nav" aria-label="ページ内ナビゲーション">
+        <ul>
+          <li><a href="#about">私たちについて</a></li>
+          <li><a href="#activities">活動内容</a></li>
+          <li><a href="#certification">検定</a></li>
+          <li><a href="#membership">会員制度</a></li>
+          <li><a href="#roadmap">設立の流れ</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#news">お知らせ</a></li>
+          <li><a class="btn btn-primary" href="#contact">入会・お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. ヒーロー -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-inner">
+          <p class="badge">一般社団法人 設立準備中</p>
+          <p class="hero-sub">中小企業の経営支援 × AI</p>
+          <h1 id="hero-title"><span class="nowrap">AIの力を、</span><span class="nowrap">中小企業の経営力へ。</span></h1>
+          <p class="hero-lead">AI経営協議会（仮称）は、中小企業の経営者が現場でのAI活用を学び、実践事例と課題を持ち寄る場です。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">設立時会員の事前登録</a>
+            <a class="btn btn-outline" href="#activities">活動内容を見る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 背景 -->
+    <section class="section" id="background" aria-labelledby="background-title">
+      <div class="wrap">
+        <span class="section-label">Background</span>
+        <h2 class="section-title" id="background-title">AIは、経営の課題になりつつあります</h2>
+        <p class="section-intro">中小企業でもAIの導入が進み始めています。一方で、何から手を付け、どう判断すればよいかという情報は、まだ十分に行き渡っていません。</p>
+
+        <div class="grid grid-3 stats">
+          <div class="stat">
+            <span class="stat-num">20.4<small>%</small></span>
+            <p>中小企業のAI導入率</p>
+          </div>
+          <div class="stat">
+            <span class="stat-num">39.0<small>%</small></span>
+            <p>導入を検討中の企業を含めた割合</p>
+          </div>
+          <div class="stat">
+            <span class="stat-num">約8<small>割</small></span>
+            <p>ベンダー情報・活用事例が不足していると感じる企業</p>
+          </div>
+        </div>
+        <p class="note">出典：SEEDによる中小機構2026年調査の解説</p>
+
+        <h3 class="questions-title">経営者が向き合う、4つの問い</h3>
+        <ul class="questions grid grid-4">
+          <li>どの業務に使うか</li>
+          <li>どのツールを選ぶか</li>
+          <li>社内にどう定着させるか</li>
+          <li>投資対効果をどう見るか</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. ミッション・ビジョン・運営原則 -->
+    <section class="section section-alt" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 class="visually-hidden" id="about-title">私たちについて</h2>
+        <div class="mission-block">
+          <span class="section-label">Mission</span>
+          <p class="mission-copy">AIの力を、<br>中小企業の経営力へ。</p>
+          <span class="section-label">Vision</span>
+          <p class="vision-copy">すべての中小企業が、<br>AIを経営の選択肢として自然に使える社会へ。</p>
+        </div>
+
+        <h3>運営原則</h3>
+        <ul class="principles grid grid-3">
+          <li class="card">
+            <span class="principle-num" aria-hidden="true">1</span>
+            <span class="principle-name">経営起点</span>
+            <p>技術からではなく、経営課題から考えます。</p>
+          </li>
+          <li class="card">
+            <span class="principle-num" aria-hidden="true">2</span>
+            <span class="principle-name">実践重視</span>
+            <p>成功例だけでなく、失敗・費用・導入プロセスも共有します。</p>
+          </li>
+          <li class="card">
+            <span class="principle-num" aria-hidden="true">3</span>
+            <span class="principle-name">中立性</span>
+            <p>特定ベンダーの販売コミュニティにはしません。</p>
+          </li>
+          <li class="card">
+            <span class="principle-num" aria-hidden="true">4</span>
+            <span class="principle-name">継続学習</span>
+            <p>単発のセミナーで終わらせず、経営者と社員の学びを循環させます。</p>
+          </li>
+          <li class="card">
+            <span class="principle-num" aria-hidden="true">5</span>
+            <span class="principle-name">政策接続</span>
+            <p>行政・金融・専門家との接点をつくり、制度を実務の言葉に置き換えます。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. 活動内容 -->
+    <section class="section" id="activities" aria-labelledby="activities-title">
+      <div class="wrap">
+        <span class="section-label">Activities</span>
+        <h2 class="section-title" id="activities-title">活動内容</h2>
+        <p class="section-intro">設立後は、次の4つを活動の柱として予定しています。内容・頻度は準備の状況に応じて変わる場合があります。</p>
+
+        <div class="grid grid-2">
+          <article class="card activity">
+            <span class="activity-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+            </span>
+            <span class="activity-meta">隔月開催（予定）</span>
+            <h3>定例講演</h3>
+            <p>上場企業の経営者などを招いた講演を予定しています。AI導入の意思決定、導入後の成果、つまずいた点を、経営の視点から伺います。</p>
+          </article>
+          <article class="card activity">
+            <span class="activity-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.9 6 5.5"/></svg>
+            </span>
+            <span class="activity-meta">約30名規模（予定）</span>
+            <h3>勉強会・交流会</h3>
+            <p>経営者などを中心に、約30名規模での開催を予定しています。AI活用の事例共有と、参加者同士の交流を組み合わせます。</p>
+          </article>
+          <article class="card activity">
+            <span class="activity-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            </span>
+            <span class="activity-meta">会員調査・レポート</span>
+            <h3>調査・提言</h3>
+            <p>会員企業のAI導入状況、効果、障壁、必要な支援を調査し、レポートにまとめます。結果をもとに、政策提言につなげることを目指します。</p>
+          </article>
+          <article class="card activity">
+            <span class="activity-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
+            </span>
+            <span class="activity-meta">インタビュー・寄稿</span>
+            <h3>識者インタビュー・寄稿</h3>
+            <p>AIと経営に関わる識者へのインタビューや寄稿を企画し、会員の判断材料となる視点をお届けします。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 会員が体験するサイクル -->
+    <section class="section section-mint" id="cycle" aria-labelledby="cycle-title">
+      <div class="wrap">
+        <span class="section-label">Member Cycle</span>
+        <h2 class="section-title" id="cycle-title">会員が体験するサイクル</h2>
+        <p class="section-intro">学んで終わりにせず、自社で試し、結果を持ち寄り、社内へ広げる。この流れを毎年くり返すことを目指します。</p>
+
+        <ol class="cycle">
+          <li>
+            <strong>学ぶ</strong>
+            <p>経営者が、自社の課題とAI活用のテーマを決める</p>
+          </li>
+          <li>
+            <strong>小さく実装</strong>
+            <p>時間・品質・売上で効果を測る</p>
+          </li>
+          <li>
+            <strong>会員間で共有</strong>
+            <p>他社の事例と比べて改善する</p>
+          </li>
+          <li>
+            <strong>社内へ広げる</strong>
+            <p>管理職・社員へ学びを展開する</p>
+          </li>
+          <li>
+            <strong>認定で可視化</strong>
+            <p>社内のAI活用の力を見える形にする</p>
+          </li>
+        </ol>
+        <p class="cycle-note">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>
+          <span>STEP 5 のあとは、次の課題を決めて STEP 1 へ戻ります</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. AIエージェント検定（仮称） -->
+    <section class="section" id="certification" aria-labelledby="certification-title">
+      <div class="wrap">
+        <span class="section-label">Certification</span>
+        <h2 class="section-title" id="certification-title">AIエージェント検定（仮称）</h2>
+        <p class="section-intro">AIエージェントを業務に取り入れるとき、経営者や導入担当者に求められるのは「AIに何を任せ、どこで人が確認すべきか」を判断する力です。その判断力を確かめる検定を準備しています。</p>
+
+        <div class="cert-layout">
+          <dl class="spec">
+            <div>
+              <dt>対象</dt>
+              <dd>中小企業の経営者・導入担当者</dd>
+            </div>
+            <div>
+              <dt>ねらい</dt>
+              <dd>AIに何を任せ、どこで人が確認すべきかを判断できるかを確かめます</dd>
+            </div>
+            <div>
+              <dt>形式</dt>
+              <dd>オンライン・選択式（予定）。用語と、短い業務場面を題材にした問題で構成します</dd>
+            </div>
+            <div>
+              <dt>出題範囲</dt>
+              <dd>
+                <ul>
+                  <li>法務・権利・情報管理：著作権、個人情報、機密情報、事故時の責任</li>
+                  <li>AIエージェントの基礎：定義、ツール利用、実行権限、人の承認（Human-in-the-loop）、停止とログ</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>受験料</dt>
+              <dd><span class="price-big">7,700円</span>（税込・予定）</dd>
+            </div>
+            <div>
+              <dt>団体受験</dt>
+              <dd>自治体・金融機関の職員向けに、団体受験枠を検討中です</dd>
+            </div>
+            <div>
+              <dt>受付開始</dt>
+              <dd>受付開始時期は決まり次第お知らせします</dd>
+            </div>
+          </dl>
+
+          <aside class="sample" aria-labelledby="sample-title">
+            <span class="section-label">Sample Question</span>
+            <h3 id="sample-title">例題</h3>
+            <p>顧客に送るメールをAIが下書きしました。送信前に、人が内容を確認・承認してから送る仕組みは何と呼ばれるでしょうか。</p>
+            <ol>
+              <li>ファインチューニング</li>
+              <li>Human-in-the-loop</li>
+              <li>プロンプトインジェクション</li>
+              <li>ハルシネーション</li>
+            </ol>
+            <details>
+              <summary>正解と解説を見る</summary>
+              <p><strong>正解：B. Human-in-the-loop</strong><br>AIの処理の途中に人の確認・承認を組み込む考え方です。顧客への送信のように、取り消しが難しい操作の前に人が判断する仕組みをつくることが、安全な活用の基本になります。</p>
+            </details>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 会員制度・参加費 -->
+    <section class="section section-alt" id="membership" aria-labelledby="membership-title">
+      <div class="wrap">
+        <span class="section-label">Membership</span>
+        <h2 class="section-title" id="membership-title">会員制度・参加費</h2>
+        <p class="section-intro">個人・法人の年会費と、単発でご参加いただける区分を予定しています。</p>
+
+        <div class="grid grid-4 plans">
+          <article class="card plan">
+            <p class="plan-tag">年会費</p>
+            <h3>個人会員</h3>
+            <p class="plan-price">12,000<small>円 / 年</small></p>
+            <p class="plan-status">予定</p>
+            <ul>
+              <li>定例講演への参加</li>
+              <li>会員向けレポート</li>
+            </ul>
+          </article>
+          <article class="card plan plan-featured">
+            <p class="plan-tag">年会費</p>
+            <h3>法人会員</h3>
+            <p class="plan-price">60,000<small>円 / 年</small></p>
+            <p class="plan-status">予定</p>
+            <ul>
+              <li>各回3名まで定例講演に参加</li>
+              <li>会員向けレポート</li>
+            </ul>
+          </article>
+          <article class="card plan">
+            <p class="plan-tag">単発参加</p>
+            <h3>一般参加</h3>
+            <p class="plan-price">3,000<small>円 / 回</small></p>
+            <p class="plan-status">予定</p>
+            <ul>
+              <li>定例講演の単発参加</li>
+            </ul>
+          </article>
+          <article class="card plan">
+            <p class="plan-tag">単発参加</p>
+            <h3>勉強会・交流会</h3>
+            <p class="plan-price">5,000<small>円 / 回（目安）</small></p>
+            <p class="plan-status">予定</p>
+            <ul>
+              <li>飲食付きの場合の目安です</li>
+              <li>参加費は開催ごとに設定します</li>
+            </ul>
+          </article>
+        </div>
+        <p class="note">※価格は予定です。税の扱いを含め変更の可能性があります。</p>
+      </div>
+    </section>
+
+    <!-- 8. 設立までの流れ -->
+    <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="wrap">
+        <span class="section-label">Roadmap</span>
+        <h2 class="section-title" id="roadmap-title">設立までの流れ</h2>
+        <p class="section-intro">時期はいずれも予定・目安です。進み具合はお知らせでご案内します。</p>
+
+        <ol class="timeline">
+          <li class="is-current">
+            <span class="timeline-when">現在〜2026年12月（予定）</span>
+            <h3>設立準備</h3>
+            <p>団体の名称・規約・会員制度を整え、設立時会員の事前登録を受け付けます。</p>
+          </li>
+          <li>
+            <span class="timeline-when">2026年度内（予定）</span>
+            <h3>法人設立</h3>
+            <p>一般社団法人として設立します。</p>
+          </li>
+          <li>
+            <span class="timeline-when">設立後（予定）</span>
+            <h3>定例会・勉強会スタート</h3>
+            <p>定例講演と勉強会・交流会を始めます。</p>
+          </li>
+          <li>
+            <span class="timeline-when">2027年前半（目安）</span>
+            <h3>検定β版</h3>
+            <p>AIエージェント検定（仮称）を小規模に実施し、内容を検証します。</p>
+          </li>
+          <li>
+            <span class="timeline-when">その後（目安）</span>
+            <h3>本格展開</h3>
+            <p>団体受験、調査レポート、年次フォーラムへ活動を広げていきます。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <span class="section-label">FAQ</span>
+        <h2 class="section-title" id="faq-title">よくある質問</h2>
+
+        <div class="faq">
+          <details>
+            <summary>ITやAIに詳しくなくても参加できますか？</summary>
+            <div class="answer">
+              <p>はい、ご参加いただけます。本会は技術そのものより、経営課題からAI活用を考えることを大切にしています。専門知識を前提にせず、事例や判断のポイントを経営者の目線で共有します。</p>
+            </div>
+          </details>
+          <details>
+            <summary>特定のベンダーから営業を受けることはありますか？</summary>
+            <div class="answer">
+              <p>本会は中立性を運営原則のひとつとしており、特定ベンダーの販売コミュニティにはしません。会員への無差別な営業を禁止する方針で、会員情報の取り扱いについても規約で定める予定です。</p>
+            </div>
+          </details>
+          <details>
+            <summary>法人会員の場合、何名まで参加できますか？</summary>
+            <div class="answer">
+              <p>法人会員は、定例講演に各回3名までご参加いただける予定です。勉強会・交流会は、開催ごとに参加費を設定します。</p>
+            </div>
+          </details>
+          <details>
+            <summary>地方からも参加できますか？</summary>
+            <div class="answer">
+              <p>オンラインとの併用を検討しています。開催形式が決まりましたら、お知らせでご案内します。</p>
+            </div>
+          </details>
+          <details>
+            <summary>AIエージェント検定（仮称）はいつ受けられますか？</summary>
+            <div class="answer">
+              <p>2027年前半を目安に、β版の実施を予定しています。一般の受付開始時期は、決まり次第お知らせします。</p>
+            </div>
+          </details>
+          <details>
+            <summary>設立前に事前登録すると、何がありますか？</summary>
+            <div class="answer">
+              <p>設立時会員（Founding Member）として、設立の進み具合や会員募集、イベントの開催などの最新情報を優先してご案内します。事前登録の時点で費用は発生しません。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. お知らせ -->
+    <!-- TODO: 公開日に合わせてお知らせの日付・本文を確定 -->
+    <section class="section" id="news" aria-labelledby="news-title">
+      <div class="wrap">
+        <span class="section-label">News</span>
+        <h2 class="section-title" id="news-title">お知らせ</h2>
+        <ul class="news">
+          <li>
+            <time datetime="2026-11-30">2026.11.30</time>
+            <p>公式サイト（仮）を公開しました。設立時会員の事前登録を受け付けています。</p>
+          </li>
+          <li>
+            <time datetime="2026-11-13">2026.11.13</time>
+            <p>一般社団法人の設立に向けて、準備を開始しました。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 11. 事前登録・お問い合わせ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <span class="section-label">Join &amp; Contact</span>
+        <h2 class="section-title" id="contact-title">事前登録・お問い合わせ</h2>
+        <p class="section-intro">設立に先立ち、設立時会員（Founding Member）の事前登録を受け付けています。活動内容や会員制度についてのご質問もお気軽にお寄せください。</p>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>設立時会員の事前登録</h3>
+            <p>ご登録いただいた方には、設立の進み具合や会員募集の開始を優先してご案内します。</p>
+            <ul>
+              <li>登録の時点で費用は発生しません</li>
+              <li>入会は、会員制度の確定後にあらためてご判断いただけます</li>
+            </ul>
+            <!-- TODO: Googleフォーム本番URLに差し替え -->
+            <a class="btn btn-primary" href="https://forms.gle/XXXXXXXXXXXX" target="_blank" rel="noopener">事前登録フォームへ<span class="visually-hidden">（新しいタブで開きます）</span></a>
+          </div>
+          <div class="contact-card">
+            <h3>お問い合わせ</h3>
+            <p>講演・勉強会への参加、法人での入会、検定の団体受験、取材のご相談などを受け付けています。</p>
+            <ul>
+              <li>内容を確認のうえ、担当よりご連絡します</li>
+            </ul>
+            <!-- TODO: Googleフォーム本番URLに差し替え -->
+            <a class="btn btn-outline" href="https://forms.gle/XXXXXXXXXXXX" target="_blank" rel="noopener">お問い合わせフォームへ<span class="visually-hidden">（新しいタブで開きます）</span></a>
+          </div>
+        </div>
+        <p class="note">フォームはGoogleフォームを利用しています。いただいた情報は<a href="privacy.html">プライバシーポリシー</a>に沿って取り扱います。</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. フッター -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <h2>団体概要</h2>
+      <!-- TODO: 正式名称・所在地・代表者・設立日が確定したら差し替え -->
+      <table class="org-table">
+        <tbody>
+          <tr><th scope="row">名称</th><td>AI経営協議会（仮称）</td></tr>
+          <tr><th scope="row">形態</th><td>一般社団法人（設立準備中）</td></tr>
+          <tr><th scope="row">所在地</th><td>準備中</td></tr>
+          <tr><th scope="row">代表者</th><td>準備中</td></tr>
+          <tr><th scope="row">設立</th><td>2026年度内予定</td></tr>
+        </tbody>
+      </table>
+      <ul class="footer-links">
+        <li><a href="privacy.html">プライバシーポリシー</a></li>
+        <li><a href="#contact">入会・お問い合わせ</a></li>
+      </ul>
+      <p class="copyright"><small>&copy; 2026 AI経営協議会（仮称）</small></p>
+    </div>
+  </footer>
+</body>
+</html>
