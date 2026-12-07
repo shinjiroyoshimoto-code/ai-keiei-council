@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- TODO: 本公開時に noindex を外す（仮サイト期間中は検索エンジンに登録させない） -->
+  <meta name="robots" content="noindex">
+  <title>AIエージェント検定（仮称）｜AI経営協議会（仮称）</title>
+  <meta name="description" content="AIに何を任せ、どこで人が確認すべきか。その判断力を確かめるAIエージェント検定（仮称）の概要・出題範囲・サンプル問題をご紹介します。2027年前半にβ版を実施予定、事前登録受付中です。">
+  <meta name="theme-color" content="#113c32">
+  <!-- OGP -->
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="AI経営協議会（仮称）">
+  <meta property="og:title" content="AIエージェント検定（仮称）｜AI経営協議会（仮称）">
+  <meta property="og:description" content="AIに何を任せ、どこで人が確認すべきか。その判断力を確かめる検定です。2027年前半にβ版を実施予定。">
+  <!-- TODO: ドメイン確定後に og:url を本番URLに差し替え -->
+  <meta property="og:url" content="https://example.com/kentei.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23113c32'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23d9ebdf' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23f3c77a'/%3E%3C/svg%3E">
+  <!-- 配色・フォント・ボタン・FAQ等の基本スタイルは共通の style.css を利用（外部フォント・CDNは読み込まない） -->
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* ===== AIエージェント検定 LP 専用スタイル（1カラム） ===== */
+    .lp-col { width: min(100% - 2rem, 760px); margin-inline: auto; }
+
+    .lp-bar { background: var(--deep); color: var(--on-deep); border-bottom: 1px solid #2b5d4f; }
+    .lp-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; min-height: 56px; padding-block: .4rem; }
+    .lp-bar .logo { font-size: .98rem; }
+    .back-link { color: var(--on-deep); font-size: .9rem; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; }
+    .back-link:hover { color: #fff; text-decoration: underline; }
+    .lp-bar :focus-visible { outline-color: #f3c77a; }
+
+    .lp-hero { background: var(--deep); color: var(--on-deep); padding: clamp(2.8rem, 9vw, 5.5rem) 0 clamp(3rem, 9vw, 5rem); text-align: center; position: relative; overflow: hidden; }
+    .lp-hero::after { content: ""; position: absolute; left: 50%; bottom: -260px; width: 520px; height: 520px; transform: translateX(-50%); border-radius: 50%; border: 70px solid rgba(217, 235, 223, .05); pointer-events: none; }
+    .lp-hero > * { position: relative; z-index: 1; }
+    .lp-hero .badge { margin-bottom: 1rem; }
+    .lp-hero h1 { font-size: clamp(1.9rem, 7vw, 3.1rem); line-height: 1.3; letter-spacing: .03em; margin-bottom: 1.2rem; }
+    .lp-hero h1 small { display: block; font-size: .42em; font-weight: 500; color: var(--on-deep-muted); letter-spacing: .1em; margin-top: .3rem; }
+    .lp-catch { font-size: clamp(1.08rem, 3.6vw, 1.4rem); font-weight: 700; line-height: 1.7; color: #fff; margin: 0 auto 1.6rem; max-width: 34rem; }
+    .lp-catch .nb { display: inline-block; }
+    .lp-status { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: .5rem; list-style: none; padding: 0; margin: 0 0 2rem; }
+    .lp-status li { background: var(--deep-2); border: 1px solid #4d7466; border-radius: 999px; padding: .3rem 1rem; font-size: .9rem; font-weight: 700; color: var(--on-deep); }
+    .lp-status li.is-open { background: #f3c77a; border-color: #f3c77a; color: #1b2b26; }
+    .lp-hero .btn { min-width: 16rem; }
+    .lp-hero :focus-visible { outline-color: #f3c77a; }
+
+    .lp-sec { padding: clamp(2.8rem, 8vw, 4.5rem) 0; }
+    .lp-sec + .lp-sec { border-top: 1px solid var(--rule); }
+    .lp-sec.is-panel { background: var(--panel); }
+    .lp-sec.is-mint { background: var(--mint); border-top: 0; }
+    .lp-sec .section-title { margin-bottom: 1.2rem; }
+    .lp-sec p { margin-bottom: 1rem; }
+    .lp-sec p:last-child { margin-bottom: 0; }
+
+    .judge-list { list-style: none; padding: 0; margin: 1.4rem 0; display: grid; gap: .75rem; }
+    .judge-list li { background: var(--panel); border: 1px solid var(--rule); border-left: 5px solid var(--green); border-radius: .5rem; padding: .9rem 1.1rem; }
+    .lp-sec.is-panel .judge-list li { background: var(--paper); }
+    .judge-list strong { display: block; color: var(--deep); font-size: 1.03rem; }
+    .judge-list span { font-size: .93rem; color: var(--muted); }
+
+    .target-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+    .target-list li { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .9rem; align-items: start; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1rem 1.1rem; }
+    .target-icon { width: 2.6rem; height: 2.6rem; border-radius: .6rem; background: var(--mint); color: var(--deep); display: inline-flex; align-items: center; justify-content: center; }
+    .target-list strong { display: block; color: var(--deep); font-size: 1.05rem; line-height: 1.5; }
+    .target-list p { margin: 0; font-size: .92rem; color: var(--muted); }
+
+    .lp-table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; font-size: .95rem; }
+    .lp-table th, .lp-table td { text-align: left; vertical-align: top; padding: .85rem 1rem; border-bottom: 1px solid var(--rule); }
+    .lp-table tr:last-child th, .lp-table tr:last-child td { border-bottom: 0; }
+    .lp-table th { width: 8.5rem; background: var(--mint); color: var(--deep); font-weight: 700; font-size: .92rem; }
+    .lp-table .price-big { font-size: 1.3rem; }
+    .plan-mark { display: inline-block; font-size: .75rem; font-weight: 700; color: var(--accent); border: 1px solid currentColor; border-radius: .3rem; padding: 0 .4rem; margin-left: .35rem; line-height: 1.6; vertical-align: .1em; white-space: nowrap; }
+
+    .scope { display: grid; gap: 1rem; margin-bottom: 1.2rem; }
+    .scope-card { background: var(--panel); border: 1px solid var(--rule); border-top: 4px solid var(--green); border-radius: var(--radius); padding: 1.2rem 1.3rem; }
+    .scope-card h3 { margin-bottom: .6rem; }
+    .tag-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+    .tag-list li { background: var(--mint); color: var(--deep); border-radius: 999px; padding: .2rem .8rem; font-size: .88rem; font-weight: 500; }
+
+    .q-list { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 1.2rem; counter-reset: sq; }
+    .q-item { counter-increment: sq; background: var(--deep); color: var(--on-deep); border-radius: var(--radius); padding: 1.3rem 1.3rem 1.2rem; }
+    .q-item h3 { color: #fff; font-size: 1.02rem; margin-bottom: .2rem; }
+    .q-item h3::before { content: "サンプル問題 " counter(sq); display: block; font-size: .78rem; letter-spacing: .08em; color: #f3c77a; }
+    .q-field { display: inline-block; font-size: .78rem; font-weight: 700; color: var(--deep); background: var(--mint); border-radius: .3rem; padding: 0 .5rem; margin-bottom: .6rem; }
+    .q-item > p { margin-bottom: .8rem; }
+    .q-item ol { padding-left: 1.6rem; margin: 0 0 1rem; list-style-type: upper-alpha; }
+    .q-item li + li { margin-top: .25rem; }
+    .q-item details { background: var(--deep-2); border: 1px solid #4d7466; border-radius: .5rem; }
+    .q-item summary { cursor: pointer; padding: .7rem 1rem; font-weight: 700; min-height: 44px; }
+    .q-item details p { padding: 0 1rem 1rem; margin: 0; color: var(--on-deep-muted); font-size: .93rem; }
+    .q-item details p strong { color: #fff; }
+    .q-item :focus-visible { outline-color: #f3c77a; }
+
+    .rank-box { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
+
+    .flow { list-style: none; padding: 0; margin: 0; counter-reset: fs; display: grid; gap: 1.5rem; }
+    .flow li { counter-increment: fs; position: relative; display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); column-gap: .9rem; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1rem 1.1rem; }
+    .flow li::before { content: "STEP " counter(fs); grid-row: span 2; font-size: .75rem; font-weight: 700; letter-spacing: .08em; color: var(--accent); padding-top: .2rem; }
+    .flow li:not(:last-child)::after { content: ""; position: absolute; left: 50%; bottom: -1.05rem; width: .6rem; height: .6rem; border-right: 3px solid var(--green); border-bottom: 3px solid var(--green); transform: translateX(-50%) rotate(45deg); }
+    .flow strong { color: var(--deep); font-size: 1.05rem; }
+    .flow p { margin: 0; font-size: .92rem; color: var(--muted); }
+
+    .faq { max-width: none; }
+
+    .lp-cta { background: var(--deep); color: var(--on-deep); text-align: center; padding: clamp(3rem, 9vw, 5rem) 0; }
+    .lp-cta .section-label { color: #f3c77a; }
+    .lp-cta .section-title { color: #fff; }
+    .lp-cta p { color: var(--on-deep-muted); }
+    .lp-cta-actions { display: flex; flex-direction: column; align-items: center; gap: .9rem; margin-top: 1.6rem; }
+    .lp-cta .btn { min-width: 16rem; }
+    .lp-cta .note { color: var(--on-deep-muted); margin-top: 1.4rem; }
+    .lp-cta a:not(.btn) { color: #fff; }
+    .lp-cta :focus-visible { outline-color: #f3c77a; }
+
+    .lp-footer { background: #0c2c25; color: var(--on-deep-muted); padding: 1.6rem 0; font-size: .88rem; }
+    .lp-footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem 1.2rem; }
+    .lp-footer a { color: #fff; }
+    .lp-footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
+    .lp-footer :focus-visible { outline-color: #f3c77a; }
+
+    @media (max-width: 640px) {
+      .lp-table, .lp-table tbody, .lp-table tr, .lp-table th, .lp-table td { display: block; width: 100%; }
+      .lp-table th { border-bottom: 0; padding: .55rem .9rem; }
+      .lp-table td { padding: .7rem .9rem; }
+      .lp-hero .btn, .lp-cta .btn { width: 100%; min-width: 0; }
+      .q-item { padding: 1.1rem 1rem 1rem; }
+    }
+    @media print {
+      .lp-bar, .lp-cta-actions, .skip-link { display: none; }
+      .lp-hero, .lp-cta, .lp-footer, .q-item { background: #fff; color: #1b2b26; }
+      .lp-hero *, .lp-cta *, .lp-footer *, .q-item * { color: #1b2b26 !important; }
+      .q-item details { border-color: #c9d5cb; background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <!-- ヘッダー（トップへ戻るリンク） -->
+  <header class="lp-bar">
+    <div class="lp-col lp-bar-inner">
+      <a class="logo" href="index.html" aria-label="AI経営協議会（仮称） トップページへ">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="7" fill="#205346"/>
+          <circle cx="16" cy="16" r="7" fill="none" stroke="#d9ebdf" stroke-width="3"/>
+          <circle cx="16" cy="16" r="2.5" fill="#f3c77a"/>
+        </svg>
+        <span>AI経営協議会<small>（仮称）</small></span>
+      </a>
+      <a class="back-link" href="index.html"><span aria-hidden="true">←</span>トップページへ戻る</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. ヒーロー -->
+    <section class="lp-hero" aria-labelledby="kentei-title">
+      <div class="lp-col">
+        <span class="badge">2027年前半 β版実施予定</span>
+        <h1 id="kentei-title">AIエージェント検定<small>（仮称）</small></h1>
+        <p class="lp-catch"><span class="nb">AIに何を任せ、</span><span class="nb">どこで人が確認すべきか。</span><br><span class="nb">その判断力を確かめる検定です。</span></p>
+        <ul class="lp-status">
+          <li>2027年前半 β版実施予定</li>
+          <li class="is-open">事前登録受付中</li>
+        </ul>
+        <!-- TODO: Googleフォーム本番URL（事前登録フォーム）に差し替え -->
+        <a class="btn btn-primary" href="https://forms.gle/XXXXXXXXXXXX" target="_blank" rel="noopener">事前登録フォームへ<span class="visually-hidden">（新しいタブで開きます）</span></a>
+      </div>
+    </section>
+
+    <!-- 2. なぜ今この検定か -->
+    <section class="lp-sec" aria-labelledby="why-title">
+      <div class="lp-col">
+        <span class="section-label">Why Now</span>
+        <h2 class="section-title" id="why-title">なぜ今、この検定なのか</h2>
+        <p>AIエージェントは、指示を受けて調べものをしたり、ツールを操作したり、複数の作業を自ら進めたりできるようになってきました。業務に取り入れる場面が増える一方で、「どこまで任せてよいのか」を決めるのは、経営者や導入担当者の役割です。</p>
+        <p>AIエージェントを業務に取り入れるとき、特に問われるのは次のような判断です。</p>
+        <ul class="judge-list">
+          <li><strong>任せる範囲</strong><span>どの作業をAIエージェントに任せ、どの作業は任せないか。どこまでの実行権限を与えるか。</span></li>
+          <li><strong>人の承認</strong><span>どの段階で人が内容を確認・承認してから先へ進めるか。</span></li>
+          <li><strong>事故時の責任</strong><span>想定外の動きや情報の取り扱いミスが起きたとき、どう止め、誰が責任を持って対応するか。</span></li>
+        </ul>
+        <p>AIエージェント検定（仮称）は、AIの操作スキルではなく、こうした<strong>「任せ方」と「確認の仕方」を判断する力</strong>を確かめることを目的としています。</p>
+      </div>
+    </section>
+
+    <!-- 3. こんな方に -->
+    <section class="lp-sec is-panel" aria-labelledby="target-title">
+      <div class="lp-col">
+        <span class="section-label">For You</span>
+        <h2 class="section-title" id="target-title">こんな方に</h2>
+        <ul class="target-list">
+          <li>
+            <span class="target-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/></svg>
+            </span>
+            <div>
+              <strong>中小企業の経営者</strong>
+              <p>自社でAIエージェントに何を任せるか、判断の軸を持ちたい方</p>
+            </div>
+          </li>
+          <li>
+            <span class="target-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+            </span>
+            <div>
+              <strong>AI導入担当者</strong>
+              <p>社内でAIエージェントの導入・運用ルールづくりを担当している方</p>
+            </div>
+          </li>
+          <li>
+            <span class="target-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5"/><path d="M14 15.3c.6-.2 1.3-.3 2-.3 3 0 6 2 6 5"/></svg>
+            </span>
+            <div>
+              <strong>自治体・金融機関の職員</strong>
+              <p>地域の事業者を支える立場からAI活用を理解したい方（団体受験を検討中です）</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. 試験概要 -->
+    <section class="lp-sec" aria-labelledby="outline-title">
+      <div class="lp-col">
+        <span class="section-label">Outline</span>
+        <h2 class="section-title" id="outline-title">試験概要</h2>
+        <p class="note">以下はすべて現時点の予定です。内容は変更になる場合があります。</p>
+        <table class="lp-table">
+          <caption class="visually-hidden">AIエージェント検定（仮称）の試験概要（予定）</caption>
+          <tbody>
+            <tr><th scope="row">形式</th><td>オンライン（毎月／随時実施を予定）<span class="plan-mark">予定</span></td></tr>
+            <tr><th scope="row">試験時間</th><td>30分<span class="plan-mark">予定</span></td></tr>
+            <tr><th scope="row">問題数</th><td>50〜60問<span class="plan-mark">予定</span></td></tr>
+            <tr><th scope="row">出題形式</th><td>選択式（4〜6択）が8〜9割、記述式が1〜2割<span class="plan-mark">予定</span></td></tr>
+            <tr><th scope="row">受験料</th><td><span class="price-big">7,700円</span>（税込）<span class="plan-mark">予定</span></td></tr>
+            <tr><th scope="row">採点</th><td>AIエージェントによる採点を予定しています。AIエージェントが採点することは公表したうえで実施する方針です<span class="plan-mark">予定</span></td></tr>
+            <tr><th scope="row">合格証</th><td>合格した版（実施年月）を付けた合格証を付与する予定です<span class="plan-mark">予定</span></td></tr>
+            <tr><th scope="row">ランク</th><td>基準点に応じたランク付けを予定しています<span class="plan-mark">予定</span></td></tr>
+            <tr><th scope="row">団体受験</th><td>自治体・金融機関向けの団体枠を検討中です<span class="plan-mark">検討中</span></td></tr>
+            <tr><th scope="row">受付開始</th><td>決まり次第お知らせします。2027年前半にβ版を小規模で実施し、内容を検証する予定です<span class="plan-mark">予定</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. 出題範囲 -->
+    <section class="lp-sec is-panel" aria-labelledby="scope-title">
+      <div class="lp-col">
+        <span class="section-label">Scope</span>
+        <h2 class="section-title" id="scope-title">出題範囲</h2>
+        <div class="scope">
+          <div class="scope-card">
+            <h3>法務・権利・情報管理</h3>
+            <ul class="tag-list">
+              <li>著作権</li>
+              <li>個人情報</li>
+              <li>機密情報</li>
+              <li>事故時の責任</li>
+            </ul>
+          </div>
+          <div class="scope-card">
+            <h3>AIエージェントの基礎</h3>
+            <ul class="tag-list">
+              <li>定義</li>
+              <li>ツール利用</li>
+              <li>実行権限</li>
+              <li>人の承認（Human-in-the-loop）</li>
+              <li>停止とログ</li>
+            </ul>
+          </div>
+        </div>
+        <p>問題は、<strong>用語を問う問題</strong>と、<strong>短い業務場面を題材にした問題</strong>で構成する予定です。</p>
+      </div>
+    </section>
+
+    <!-- 6. サンプル問題 -->
+    <section class="lp-sec" aria-labelledby="sample-title">
+      <div class="lp-col">
+        <span class="section-label">Sample Questions</span>
+        <h2 class="section-title" id="sample-title">サンプル問題（イメージ）</h2>
+        <p class="note"><strong>サンプル問題はイメージです。実際の問題とは異なります。</strong></p>
+        <ol class="q-list">
+          <li class="q-item">
+            <span class="q-field">法務・権利・情報管理</span>
+            <h3>顧客データを外部のAIサービスに入力する前に</h3>
+            <p>取引先の顧客リストを外部のAIサービスに読み込ませ、AIエージェントに分析させたいと考えています。入力する前に確認すべきこととして、最も適切なものはどれでしょうか。</p>
+            <ol>
+              <li>AIサービスの処理速度が十分に速いか</li>
+              <li>入力したデータがサービス側でどう扱われるか（保存や学習への利用の有無など）と、その顧客情報を入力してよいか社内ルール・契約上の取り決めを確認する</li>
+              <li>分析結果を表示する画面のデザインが見やすいか</li>
+              <li>出力される文章の文字数を指定できるか</li>
+            </ol>
+            <details>
+              <summary>正解と解説を見る</summary>
+              <p><strong>正解：B</strong><br>個人情報や取引先から預かった情報は、入力した時点で社外のサービスに渡ることになります。サービス側での保存・利用のされ方と、自社のルールや取引先との取り決め上その情報を入力してよいかを、事前に確認することが基本です。</p>
+            </details>
+          </li>
+          <li class="q-item">
+            <span class="q-field">AIエージェントの基礎（実行権限・人の承認）</span>
+            <h3>経費精算のチェックを任せるとき</h3>
+            <p>AIエージェントに経費精算の一次チェックを任せることになりました。実行権限の設定として、最も適切なものはどれでしょうか。</p>
+            <ol>
+              <li>作業を早く終わらせるため、承認と支払処理まですべての権限を与える</li>
+              <li>担当者の管理者アカウントをそのまま共有して使わせる</li>
+              <li>規程に合わない可能性がある申請を指摘するところまでとし、承認と支払処理は担当者が行う</li>
+              <li>処理の記録（ログ）は残さない設定にする</li>
+            </ol>
+            <details>
+              <summary>正解と解説を見る</summary>
+              <p><strong>正解：C</strong><br>AIエージェントには、目的に必要な範囲の権限だけを与えるのが原則です。お金が動く承認や支払のように取り消しが難しい操作の前には、人が確認・承認する段階（Human-in-the-loop）を組み込みます。アカウントの共有やログを残さない運用は、問題が起きたときに原因をたどれなくなります。</p>
+            </details>
+          </li>
+          <li class="q-item">
+            <span class="q-field">AIエージェントの基礎（停止とログ）</span>
+            <h3>想定外の動きに気づいたとき</h3>
+            <p>メール配信を任せていたAIエージェントが、同じ顧客に同じメールを繰り返し送信していることに気づきました。最初にとる対応として、最も適切なものはどれでしょうか。</p>
+            <ol>
+              <li>AIエージェントの実行を止め、ログで何が実行されたかを確認する</li>
+              <li>自然に止まるかもしれないので、しばらく様子を見る</li>
+              <li>ログを削除してから、AIエージェントを再起動する</li>
+              <li>別のAIエージェントに、原因の調査と修正をすべて任せる</li>
+            </ol>
+            <details>
+              <summary>正解と解説を見る</summary>
+              <p><strong>正解：A</strong><br>想定外の動きに気づいたら、まず止めて被害の拡大を防ぎます。そのうえでログを確認し、何が・いつ・どこまで実行されたかを把握します。ログは原因の確認や関係者への説明に必要な記録のため、削除してはいけません。</p>
+            </details>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. ランクとその先 -->
+    <section class="lp-sec is-mint" aria-labelledby="rank-title">
+      <div class="lp-col">
+        <span class="section-label">Rank</span>
+        <h2 class="section-title" id="rank-title">ランクとその先</h2>
+        <div class="rank-box">
+          <p>検定では、得点の基準点に応じたランク付けを予定しています。</p>
+          <p>あわせて、ランクに応じて、仕事に関する情報をご案内する仕組みを検討中です。内容が決まり次第、このページでお知らせします。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 受験までの流れ -->
+    <section class="lp-sec" aria-labelledby="flow-title">
+      <div class="lp-col">
+        <span class="section-label">Flow</span>
+        <h2 class="section-title" id="flow-title">受験までの流れ</h2>
+        <ol class="flow">
+          <li><strong>事前登録</strong><p>事前登録フォームからご登録ください。</p></li>
+          <li><strong>受付開始のご案内</strong><p>受付開始が決まりましたら、ご登録いただいた方にご案内します。</p></li>
+          <li><strong>オンライン受験</strong><p>オンラインで受験いただきます（予定）。</p></li>
+          <li><strong>結果・ランクの通知</strong><p>結果とランクをお知らせします。合格した方には、版（実施年月）付きの合格証を付与する予定です。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section class="lp-sec is-panel" aria-labelledby="faq-title">
+      <div class="lp-col">
+        <span class="section-label">FAQ</span>
+        <h2 class="section-title" id="faq-title">よくある質問</h2>
+        <div class="faq">
+          <details>
+            <summary>いつ受験できますか？</summary>
+            <div class="answer"><p>2027年前半にβ版を小規模で実施し、内容を検証する予定です。正式な受付開始時期は決まり次第お知らせします。事前登録いただいた方には、受付開始のご案内をお送りします。</p></div>
+          </details>
+          <details>
+            <summary>ITに詳しくなくても受験できますか？</summary>
+            <div class="answer"><p>この検定は、AIの操作技術やプログラミングの知識ではなく、「AIに何を任せ、どこで人が確認すべきか」を判断する力を確かめることを目的としています。中小企業の経営者や導入担当者の方を対象に、用語と短い業務場面を題材にした問題で構成する予定です。</p></div>
+          </details>
+          <details>
+            <summary>団体での受験はできますか？</summary>
+            <div class="answer"><p>自治体・金融機関向けの団体枠を検討中です。ご関心のある方は、<a href="https://forms.gle/XXXXXXXXXXXX" target="_blank" rel="noopener">お問い合わせフォーム<span class="visually-hidden">（新しいタブで開きます）</span></a>からご相談ください。<!-- TODO: Googleフォーム本番URL（お問い合わせフォーム）に差し替え --></p></div>
+          </details>
+          <details>
+            <summary>採点は誰が行いますか？</summary>
+            <div class="answer"><p>AIエージェントによる採点を予定しています。AIエージェントが採点することは、あらかじめ公表したうえで実施する方針です。</p></div>
+          </details>
+          <details>
+            <summary>受験料はいくらですか？</summary>
+            <div class="answer"><p>7,700円（税込）を予定しています。</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CTA -->
+    <section class="lp-cta" aria-labelledby="cta-title">
+      <div class="lp-col">
+        <span class="section-label">Pre-registration</span>
+        <h2 class="section-title" id="cta-title">事前登録受付中</h2>
+        <p>受付開始が決まりましたら、ご登録いただいた方に優先してご案内します。</p>
+        <div class="lp-cta-actions">
+          <!-- TODO: Googleフォーム本番URL（事前登録フォーム）に差し替え -->
+          <a class="btn btn-primary" href="https://forms.gle/XXXXXXXXXXXX" target="_blank" rel="noopener">事前登録フォームへ<span class="visually-hidden">（新しいタブで開きます）</span></a>
+          <!-- TODO: Googleフォーム本番URL（お問い合わせフォーム）に差し替え -->
+          <a class="btn btn-outline" href="https://forms.gle/XXXXXXXXXXXX" target="_blank" rel="noopener">お問い合わせフォームへ<span class="visually-hidden">（新しいタブで開きます）</span></a>
+          <a class="back-link" href="index.html"><span aria-hidden="true">←</span>トップページへ戻る</a>
+        </div>
+        <p class="note">フォームはGoogleフォームを利用しています。いただいた情報は<a href="privacy.html">プライバシーポリシー</a>に沿って取り扱います。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-col lp-footer-inner">
+      <ul>
+        <li><a href="index.html">トップページへ戻る</a></li>
+        <li><a href="privacy.html">プライバシーポリシー</a></li>
+      </ul>
+      <p class="copyright"><small>&copy; 2026 AI経営協議会（仮称）</small></p>
+    </div>
+  </footer>
+</body>
+</html>
